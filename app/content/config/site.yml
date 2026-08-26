@@ -1,0 +1,10 @@
+header:
+  nav: 
+   - link: ""
+     text: Home
+   - link: guides/example
+     text: Docs
+footer:
+  author: aitorllj93 (https://aitorllamas.com)
+  company: Gotchu Creatures (https://github.com/gotchu-creatures)
+  repository: GitHub (https://github.com/pxl-ui/starlight-pxl)

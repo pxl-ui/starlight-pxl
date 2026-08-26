@@ -1,0 +1,53 @@
+---
+
+import { buttonVariants } from '@/components/ui/pxl/button';
+import { cn } from '@/lib/utils';
+
+import Icon from './Icon.astro';
+
+const title = Astro.locals.starlightRoute.entry.data.title;
+const description = Astro.locals.starlightRoute.entry.data.description;
+
+const { pagination } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+
+---
+<div class="flex flex-col gap-2 lg:mt-12 pb-6">
+  <div class="flex items-center justify-between md:items-start">
+    <h1
+      class="font-heading italic scroll-m-24 text-3xl font-semibold tracking-tight sm:text-3xl"
+      id="_top">
+      {title}
+    </h1>
+    <div class="docs-nav flex items-center gap-2">
+      <div class="hidden sm:block">
+
+      </div>
+      <div class="ml-auto flex gap-2">
+        {prev ? (
+          <a href={prev.href} rel="prev" class={cn(buttonVariants({
+            size: "icon",
+            variant: "secondary",
+          }), "md:size-7")}>
+            <Icon name="left-arrow" />
+          </a>
+        ) : <p></p>}
+        {next && (
+          <a href={next.href} rel="next" class={cn(buttonVariants({
+            size: "icon",
+            variant: "secondary",
+          }), "md:size-7")}>
+            <Icon name="right-arrow" />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col md:flex-row items-start justify-between gap-2">
+    <p class="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
+      {description}
+    </p>
+
+  </div>
+</div>
+

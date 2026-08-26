@@ -1,0 +1,75 @@
+---
+
+import { buttonVariants } from '@/components/ui/pxl/button';
+import { cn } from '@/lib/utils';
+
+import Pagination from './Pagination.astro';
+import { getEntry } from 'astro:content';
+
+const site = await getEntry("config", "site");
+const footer = site?.data.footer;
+---
+
+<footer class="flex flex-col gap-6">
+	<Pagination />
+
+
+  {Astro.locals.starlightRoute.id === "" && <p class="bottom-0 items-center my-6 mx-auto text-xs text-muted-foreground hover:text-foreground self-center-safe">
+    {footer?.author && (
+			<>
+				{Astro.locals.t('footer.credits.author')}
+				{footer.author.url ? 
+					<a 
+						class={cn(buttonVariants({
+							variant: "link",
+							className: "p-0 h-auto"
+						}))}
+						href={footer.author.url}
+					>
+						{footer.author.name}
+					</a> :
+				footer.author.name}
+			</>
+		)}{" "}
+		 {footer?.company && (
+			<>
+				{Astro.locals.t('footer.credits.company')}
+				{footer.company.url ? 
+					<a 
+						class={cn(buttonVariants({
+							variant: "link",
+							className: "p-0 h-auto"
+						}))}
+						href={footer.company.url}
+					>
+						{footer.company.name}
+					</a> :
+				footer.company.name}
+			</>
+		 )}{". "}
+		 {footer?.repository && (
+			<>
+				{Astro.locals.t('footer.credits.repository')}
+				{footer.company.url ? 
+					<a 
+						class={cn(buttonVariants({
+							variant: "link",
+							className: "p-0 h-auto"
+						}))}
+						href={footer.repository.url}
+					>
+						{footer.repository.name}
+					</a> :
+				footer.repository.name}
+			</>
+		 )}{"."}
+  </p>}
+</footer>
+
+<style>
+	@layer starlight.core {
+		.meta > :global(p:only-child) {
+			margin-inline-start: auto;
+		}
+	}
+</style>

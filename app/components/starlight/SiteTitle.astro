@@ -1,0 +1,47 @@
+---
+
+import { cn } from '@/lib/utils';
+
+import config from 'virtual:starlight/user-config';
+import { logos } from 'virtual:starlight/user-images';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+{(siteTitle || config.logo) && (
+  <a href={siteTitleHref} class="flex items-center gap-2 font-heading text-xl font-bold [text-decoration:none] whitespace-nowrap min-w-0 mr-4">
+	{
+		config.logo && logos.dark && (
+			<>
+				<img
+          class={cn(
+            " w-auto max-w-full object-contain object-[0_50%] h-[calc(var(--sl-nav-height)-2*var(--sl-nav-pad-y))]",
+            !('src' in config.logo) && "light:hidden print:hidden"
+          )}
+					alt={config.logo.alt}
+					src={logos.dark.src}
+					width={logos.dark.width}
+					height={logos.dark.height}
+				/>
+				{/* Show light alternate if a user configure both light and dark logos. */}
+				{!('src' in config.logo) && (
+					<img
+            class={cn(
+              " w-auto max-w-full object-contain object-[0_50%] h-[calc(var(--sl-nav-height)-2*var(--sl-nav-pad-y))]",
+             "dark:hidden print:block"
+            )}
+						alt={config.logo.alt}
+						src={logos.light?.src}
+						width={logos.light?.width}
+						height={logos.light?.height}
+					/>
+				)}
+			</>
+		)
+	}
+	<span class={cn("overflow-hidden", config.logo?.replacesTitle && "sr-only")}
+    translate="no">
+		{siteTitle}
+	</span>
+</a>
+)}

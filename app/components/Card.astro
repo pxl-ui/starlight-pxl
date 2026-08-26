@@ -1,0 +1,26 @@
+---
+
+import { cardVariants } from "@/components/ui/pxl/card";
+import { cn } from "@/lib/utils";
+import type { StarlightIcon } from "~/lib/starlight";
+
+import Icon from "./starlight/Icon.astro";
+
+export type Props = {
+  icon?: StarlightIcon;
+  title?: string;
+}
+
+const { icon, title } = Astro.props;
+---
+<div class={cn(cardVariants(), "pixel-color-border! p-6")}>
+  <div data-slot="card-header" class="group/card-header">
+    <div data-slot="card-title" class="font-heading italic leading-4 text-base @7xs/card:text-lg @4xs/card:text-xl [&_svg]:fill-current [&_svg]:size-5 *:data-[slot=icon]:mr-1.5 *:data-[slot=icon]:inline-block [&>svg]:inline-block [&>svg]:mr-1.5">
+      {icon && (<Icon name={icon} />)}
+      {title}
+    </div>
+  </div>
+  <div data-slot="card-content" class="flex-1 min-h-0">
+    <slot />
+  </div>
+</div>

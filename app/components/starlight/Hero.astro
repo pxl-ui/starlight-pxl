@@ -1,0 +1,82 @@
+---
+
+
+
+import { buttonVariants } from "@/components/ui/pxl/button";
+import { cn } from '@/lib/utils';
+import { url } from "~/lib/utils";
+
+import Icon from "./Icon.astro";
+import { Image } from 'astro:assets';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, image, actions = [] } = data.hero || {};
+
+const imageAttrs = {
+	loading: 'eager' as const,
+	decoding: 'async' as const,
+	width: 400,
+	height: 400,
+	alt: image?.alt || '',
+};
+
+let darkImage: ImageMetadata | undefined;
+let lightImage: ImageMetadata | undefined;
+let rawHtml: string | undefined;
+if (image) {
+	if ('file' in image) {
+		darkImage = image.file;
+	} else if ('dark' in image) {
+		darkImage = image.dark;
+		lightImage = image.light;
+	} else {
+		rawHtml = image.html;
+	}
+}
+
+---
+<div class="not-content grid gap-4 grid-cols-[100%] lg:grid-cols-[7fr_4fr] lg:gap-[3%]">
+	{
+		darkImage && (
+			<Image
+				src={darkImage}
+				{...imageAttrs}
+        class={cn("mx-auto pixelated transition-all light:hidden lg:order-1 hover:rotate-15")}
+			/>
+		)
+	}
+	{
+    lightImage && (
+      <Image 
+        src={lightImage} 
+        {...imageAttrs} 
+        class={cn("mx-auto pixelated transition-all dark:hidden lg:order-1 hover:rotate-15")}
+      />
+    )}
+	{rawHtml && (
+    <div class="flex object-contain w-[min(70%,20rem)] h-auto mx-auto lg:order-1" 
+      set:html={rawHtml} />
+  )}
+  <div class="flex flex-col gap-[clamp(1.5rem,1.5rem+1vw,2rem)] text-center pb-4 md:py-[clamp(2.5rem,1rem+10vmin,10rem)] lg:order-0">
+    <div class="flex flex-col gap-4 items-center">
+      <h1 class="text-foreground font-heading text-3xl" set:html={title}></h1>
+      <p class="text-base sm:text-lg leading-5" set:html={tagline}></p>
+    </div>
+
+    {actions.length > 0 && (<div class="flex flex-wrap gap-[1rem_2rem] justify-center">
+      {actions.map(
+        ({ attrs: { class: className, ...attrs } = {}, icon, link: href, text, variant }) => (
+          <a
+            href={url(href)}
+            class={buttonVariants({ variant })}
+            {...attrs}>
+            {text}
+            {icon && (
+              icon?.html ? <Fragment set:html={icon.html} /> : (icon.name && (<Icon name={icon.name} />))
+            )}
+          </a>
+        )
+      )}
+    </div>)}
+  </div>
+</div>

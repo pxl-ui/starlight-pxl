@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+- "@astrojs/starlight@0.41.9"
+allowBuilds:
+  esbuild: true
+  sharp: true

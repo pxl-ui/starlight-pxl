@@ -19,7 +19,7 @@ export default defineConfig({
 		starlight({
 			title: "Starlight PXL",
       logo: {
-        src: './app/assets/logo.svg',
+        src: './app/assets/houston.webp',
       },
 			description: "A retro-style pixel art template for Astro Starlight",
 			customCss: ["./app/styles/global.css"],

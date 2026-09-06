@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "starlight-registry",
+  "homepage": "https://github.com/pxl-ui/starlight-pxl",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Displays a button or a component that looks like a button.",
+      "categories": ["starlight-pxl", "components"],
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:component",
+          "target": "@ui/pxl/button.tsx"
+        }
+      ]
+    }
+  ]
+}

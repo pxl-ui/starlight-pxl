@@ -1,0 +1,103 @@
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+import { cardVariants } from '@/components/ui/pxl/card';
+import { cn } from '@/lib/utils';
+import { files, type RegistryItem, registry } from '~/lib/registry';
+
+import CollapsibleCode from "./Code.astro";
+import NodeCommand from './NodeCommand';
+
+function resolveTargetPath(path: string) {
+  return path
+    .replace("@ui", "components/ui")
+    .replace("@components", "components")
+    .replace("@hooks", "hooks")
+    .replace("@lib", "lib")
+}
+
+function cssVarsToCSS(vars: NonNullable<RegistryItem["cssVars"]>) {
+  return [
+    vars.theme && `@theme {
+${Object.entries(vars.theme).map(([k, v]) => `  --${k}: ${v};`).join("\n")}
+}`,
+    vars.light && `:root {
+${Object.entries(vars.light).map(([k, v]) => `  --${k}: ${v};`).join("\n")}
+}`,
+    vars.dark && `.dark,
+[data-theme="dark"] {
+${Object.entries(vars.dark).map(([k, v]) => `  --${k}: ${v};`).join("\n")}
+}`,
+  ].filter(Boolean).join("\n");
+}
+
+export type Props = {
+  item: string;
+}
+
+const { item: itemName } = Astro.props;
+
+const item = registry.get(itemName);
+
+const itemFiles = files.get(itemName) ?? [];
+const dependencies = item?.dependencies ?? [];
+
+---
+<Tabs>
+  <TabItem label={Astro.locals.t('registry.installation.command')}>
+    <NodeCommand client:load 
+      className="mt-0"
+      command={`shadcn@latest add pxl-ui/registry/${itemName}`} />
+  </TabItem>
+  <TabItem label={Astro.locals.t('registry.installation.manual')}>
+    <div
+      class="steps [counter-reset:step] md:ml-4 md:border-l md:pl-8 [&>h3]:step [&>h3]:font-normal!">
+      {dependencies.length > 0 && (<h3>{Astro.locals.t('registry.installation.manual.steps.installDependencies')}</h3>)}
+      {dependencies.length > 0 && (
+        <NodeCommand client:load
+          command={`${dependencies.join(" ")}`}
+          tabs={[
+            { label: "pnpm", template: "pnpm add {cmd}"},
+            { label: "npm", template: "npm install {cmd}"},
+            { label: "yarn", template: "yarn add {cmd}"},
+            { label: "bun", template: "bun add {cmd}"}
+          ]} 
+        />
+      )}
+      {itemFiles.length > 0 && (<h3>{Astro.locals.t('registry.installation.manual.steps.copyCode')}</h3>)}
+      {itemFiles.map(f => (
+        <div class={cn(
+          "not-content",
+          cardVariants(),
+          "pixel-color-border! bg-background! mt-4",
+        )}>
+          <CollapsibleCode 
+            class="relative"
+            title={resolveTargetPath(f.target)}
+            code={f.content}
+            collapsed={true}
+            collapsedHeight={256}
+            lang="tsx" 
+          />
+        </div>
+      ))}
+      {item?.cssVars && <h3>{Astro.locals.t('registry.installation.manual.steps.includeCSSVars')}</h3>}
+      {item?.cssVars && (
+        <div class={cn(
+          "not-content",
+          cardVariants(),
+          "pixel-color-border! bg-background! mt-4",
+        )}>
+          <CollapsibleCode 
+            class="relative"
+            code={cssVarsToCSS(item.cssVars)}
+            collapsed={false}
+            lang="css" 
+          />
+        </div>
+      )}
+      {itemFiles.length > 0 && <h3>{Astro.locals.t('registry.installation.manual.steps.updateImports')}</h3>}
+    </div>
+  </TabItem>
+</Tabs>

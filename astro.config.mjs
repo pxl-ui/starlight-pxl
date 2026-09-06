@@ -4,7 +4,6 @@ import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-import starlightSidebarTopics from "starlight-sidebar-topics";
 
 const baseUrl = process.env.NODE_ENV === "development" ? undefined : "/starlight-pxl";
 
@@ -17,11 +16,11 @@ export default defineConfig({
 	integrations: [
 		react(),
 		starlight({
-			title: "Starlight PXL",
+			title: "Starlight Registry",
       logo: {
         src: './app/assets/houston.webp',
       },
-			description: "A retro-style pixel art template for Astro Starlight",
+			description: "A retro-style pixel art template for ShadCN Registries",
 			customCss: ["./app/styles/global.css"],
 			head: [
         {
@@ -55,33 +54,14 @@ export default defineConfig({
           }
         }
       ],
-      plugins: [
-        starlightSidebarTopics([
-          {
-            label: "Docs",
-            icon: "open-book",
-            link: "/guides/example/",
-            items: [
-              {
-                label: 'Guides',
-                items: [
-                  // Each item here is one entry in the navigation menu.
-                  { label: 'Example Guide', slug: 'guides/example' },
-                ],
-              },
-
-            ]
-          },
-          {
-            label: 'Reference',
-            icon: "notes",
-            badge: {
-              text: "new"
-            },
-            link: "/reference/example",
-            items: [{ autogenerate: { directory: 'reference' } }],
-          },
-        ])
+      sidebar: [
+        {
+          label: "Sections",
+          items: [
+            // Each item here is one entry in the navigation menu.
+            { label: 'Installation', slug: 'docs/installation' },
+          ],
+        }
       ],
       social: [
         {

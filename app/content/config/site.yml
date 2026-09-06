@@ -2,7 +2,7 @@ header:
   nav: 
    - link: ""
      text: Home
-   - link: guides/example
+   - link: docs/installation
      text: Docs
 footer:
   author: aitorllj93 (https://aitorllamas.com)

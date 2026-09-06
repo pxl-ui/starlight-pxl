@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import starlightSidebarTopics from "starlight-sidebar-topics";
 
 const baseUrl = process.env.NODE_ENV === "development" ? undefined : "/starlight-pxl";
 
@@ -54,24 +55,39 @@ export default defineConfig({
           }
         }
       ],
-      sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
-			],
+      plugins: [
+        starlightSidebarTopics([
+          {
+            label: "Docs",
+            icon: "open-book",
+            link: "/guides/example/",
+            items: [
+              {
+                label: 'Guides',
+                items: [
+                  // Each item here is one entry in the navigation menu.
+                  { label: 'Example Guide', slug: 'guides/example' },
+                ],
+              },
+
+            ]
+          },
+          {
+            label: 'Reference',
+            icon: "notes",
+            badge: {
+              text: "new"
+            },
+            link: "/reference/example",
+            items: [{ autogenerate: { directory: 'reference' } }],
+          },
+        ])
+      ],
       social: [
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/pxl-ui/registry",
+          href: "https://github.com/pxl-ui/starlight-pxl",
         },
       ],
       components: {
@@ -84,6 +100,7 @@ export default defineConfig({
         PageSidebar: './app/components/starlight/PageSidebar.astro',
         PageTitle: './app/components/starlight/PageTitle.astro',
         Search: './app/components/starlight/Search.astro',
+        Sidebar: './app/components/starlight/Sidebar.astro',
         SocialIcons: './app/components/starlight/SocialIcons.astro',
         ThemeSelect: './app/components/starlight/ThemeSelect.astro',
       },

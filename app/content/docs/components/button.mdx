@@ -1,0 +1,50 @@
+---
+title: Button
+---
+import { ComponentPreview, Install } from '~/components';
+
+<ComponentPreview item="button" />
+
+## Installation
+
+<Install item="button" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/pxl/button"
+```
+
+```tsx
+<Button variant="outline">Button</Button>
+```
+
+## Size
+
+Use the `size` prop to change the size of the button.
+
+<ComponentPreview src="button/sizes" />
+
+## Variants
+
+Use the `variant` prop to change the colors of the button.
+
+<ComponentPreview src="button/variants" />
+
+## Borders
+
+Use the `border` prop to change the border of the button.
+
+<ComponentPreview src="button/borders" />
+
+## API Reference
+
+### Button
+
+The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.
+
+| Prop      | Type                                                                                 | Default     |
+| --------- | ------------------------------------------------------------------------------------ | ----------- |
+| `variant` | `"default" \| "primary" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link" \| "success" \| "warning" \| "danger"`        | `"default"` |
+| `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| `border`    | `"default" \| "none" \| "outline"` | `"default"` |

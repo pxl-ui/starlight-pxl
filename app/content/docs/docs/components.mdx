@@ -1,0 +1,22 @@
+---
+title: Components
+description: Here you can find all the components available in the library. We are working on adding more components.
+---
+import { LinkCard } from "~/components";
+import { lists } from "~/lib/registry";
+import { toRouteId } from "~/lib/registry";
+
+## All Components
+
+<div class="not-content mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+
+  {lists.components.map(item => (
+    <LinkCard 
+      href={toRouteId(item.name, "layout")} 
+      title={item.title ?? item.name}
+      description={item.description}
+    >
+    </LinkCard>
+  ))}
+
+</div>

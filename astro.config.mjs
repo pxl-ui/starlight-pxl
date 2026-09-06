@@ -16,7 +16,7 @@ export default defineConfig({
 	integrations: [
 		react(),
 		starlight({
-			title: "Starlight Registry",
+			title: "Registry",
       logo: {
         src: './app/assets/houston.webp',
       },
@@ -60,8 +60,15 @@ export default defineConfig({
           items: [
             // Each item here is one entry in the navigation menu.
             { label: 'Installation', slug: 'docs/installation' },
+            { label: 'Components', slug: 'docs/components' }
           ],
-        }
+        },
+        {
+          label: "Components",
+          items: [
+            { autogenerate: { directory: 'components' } }
+          ]
+        },
       ],
       social: [
         {
